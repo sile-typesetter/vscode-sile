@@ -1,0 +1,35 @@
+{
+  "name": "vscode-sile",
+  "displayName": "SILE Typesetter support",
+  "description": "Syntax highlighting for SILE input files (.sil)",
+  "version": "0.0.1",
+  "publisher": "sile-typesetter",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "sile",
+        "aliases": ["SILE", "sile"],
+        "extensions": [".sil"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "sile",
+        "scopeName": "source.sile",
+        "path": "./syntaxes/sile.tmLanguage.json"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sile-typesetter/vscode-sile"
+  },
+  "license": "MIT"
+}

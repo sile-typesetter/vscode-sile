@@ -1,0 +1,136 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "SILE",
+  "scopeName": "source.sile",
+  "fileTypes": ["sil"],
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#environment"
+    },
+    {
+      "include": "#command"
+    },
+    {
+      "include": "#text"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.percentage.sile",
+      "match": "%.*$"
+    },
+    "escaped-char": {
+      "name": "constant.character.escape.sile",
+      "match": "\\\\[\\\\\\{\\}%]"
+    },
+    "braced-content": {
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.group.begin.sile" }
+      },
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.group.end.sile" }
+      },
+      "patterns": [
+        { "include": "$self" }
+      ]
+    },
+    "options": {
+      "begin": "\\[",
+      "end": "\\]",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.parameters.begin.sile" }
+      },
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.parameters.end.sile" }
+      },
+      "patterns": [
+        {
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_:.-]*)\\b",
+          "name": "variable.parameter.key.sile"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.sile"
+        },
+        {
+          "match": "\"[^\"]*\"",
+          "name": "string.quoted.double.sile"
+        },
+        {
+          "match": "[^\\s\\],=]+",
+          "name": "string.unquoted.sile"
+        }
+      ]
+    },
+    "command-name": {
+      "match": "\\\\([a-zA-Z_][a-zA-Z0-9_:.-]*)",
+      "captures": {
+        "1": { "name": "support.function.command.sile" }
+      }
+    },
+    "passthrough-commands": {
+      "match": "\\\\(raw|xml|lua|ftl|math|script|sil|use)\\b",
+      "captures": {
+        "1": { "name": "support.function.passthrough.sile" }
+      }
+    },
+    "begin-end": {
+      "match": "\\\\(begin|end)\\s*\\{",
+      "captures": {
+        "1": { "name": "keyword.control.environment.sile" }
+      }
+    },
+    "environment-name": {
+      "match": "(?<=\\begin\\{)[a-zA-Z_][a-zA-Z0-9_:.-]*(?=\\})",
+      "name": "entity.name.tag.environment.sile"
+    },
+    "command": {
+      "begin": "(\\\\)(raw|xml|lua|ftl|math|script|sil|use|begin|end|[a-zA-Z_][a-zA-Z0-9_:.-]*)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.command.sile" },
+        "2": { "name": "support.function.passthrough.sile" },
+        "3": { "name": "support.function.command.sile" }
+      },
+      "end": "(?=[\\s%\\{\\}\\\\]|$)",
+      "patterns": [
+        { "include": "#options" },
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.sile" } },
+          "endCaptures": { "0": { "name": "punctuation.definition.string.end.sile" } },
+          "name": "string.braced.passthrough.sile",
+          "patterns": [
+            { "include": "#braced-content" }
+          ]
+        }
+      ]
+    },
+    "environment": {
+      "begin": "(\\\\begin\\s*\\{)([a-zA-Z_][a-zA-Z0-9_:.-]*)(?=\\})",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.environment.begin.sile" },
+        "2": { "name": "entity.name.tag.environment.sile" }
+      },
+      "end": "(\\\\end\\s*\\{)(\\2)(\\})",
+      "endCaptures": {
+        "1": { "name": "keyword.control.environment.end.sile" },
+        "2": { "name": "entity.name.tag.environment.sile" },
+        "3": { "name": "punctuation.definition.tag.end.sile" }
+      },
+      "patterns": [
+        { "include": "#options" },
+        { "include": "$self" }
+      ]
+    },
+    "text": {
+      "match": "[^{}%\\\\]+",
+      "name": "text.sile"
+    }
+  }
+}
